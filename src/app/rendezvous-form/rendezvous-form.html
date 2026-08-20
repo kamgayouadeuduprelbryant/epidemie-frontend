@@ -1,0 +1,51 @@
+<form [formGroup]="form" (ngSubmit)="envoyer()" class="carte-form">
+  <h3>{{ rendezVousAModifier ? 'Modifier le rendez-vous' : 'Prendre un rendez-vous' }}</h3>
+
+  <div *ngIf="message" [class]="'alerte ' + message.type">
+    {{ message.texte }}
+  </div>
+
+  <div class="champ">
+    <label for="rdv-patient">Patient</label>
+    <select id="rdv-patient" formControlName="patientId">
+      <option [ngValue]="null" disabled>-- Choisir un patient --</option>
+      <option *ngFor="let p of patients" [ngValue]="p.id">{{ p.prenom }} {{ p.nom }} ({{ p.localisation }})</option>
+    </select>
+    <small class="erreur" *ngIf="f.patientId.invalid && f.patientId.touched">Le patient est obligatoire.</small>
+  </div>
+
+  <div class="champ">
+    <label for="rdv-hopital">Hopital</label>
+    <select id="rdv-hopital" formControlName="hopitalId" [disabled]="!f.patientId.value">
+      <option [ngValue]="null" disabled>
+        {{ chargementHopitaux ? 'Chargement...' : '-- Choisir un hopital --' }}
+      </option>
+      <option *ngFor="let h of hopitauxDisponibles" [ngValue]="h.id">
+        {{ h.nom }} — {{ h.localisation }} ({{ h.placesRestantes }} places libres)
+      </option>
+    </select>
+    <small class="info" *ngIf="f.patientId.value && hopitauxDisponibles.length === 0 && !chargementHopitaux">
+      Aucun hopital disponible pour le moment.
+    </small>
+    <small class="erreur" *ngIf="f.hopitalId.invalid && f.hopitalId.touched">L'hopital est obligatoire.</small>
+  </div>
+
+  <div class="champ">
+    <label for="rdv-date">Date</label>
+    <input id="rdv-date" type="date" formControlName="date" />
+    <small class="erreur" *ngIf="f.date.invalid && f.date.touched">La date est obligatoire.</small>
+  </div>
+
+  <div class="champ">
+    <label for="rdv-heure">Heure</label>
+    <input id="rdv-heure" type="time" formControlName="heure" />
+    <small class="erreur" *ngIf="f.heure.invalid && f.heure.touched">L'heure est obligatoire.</small>
+  </div>
+
+  <div class="actions-form">
+    <button type="submit" [disabled]="form.invalid">
+      {{ rendezVousAModifier ? 'Enregistrer les modifications' : 'Confirmer le rendez-vous' }}
+    </button>
+    <button type="button" class="secondaire" *ngIf="rendezVousAModifier" (click)="annuler()">Annuler la modification</button>
+  </div>
+</form>

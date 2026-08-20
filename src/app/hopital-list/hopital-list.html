@@ -1,0 +1,18 @@
+<div class="liste-cards">
+  <h3>Hopitaux enregistres ({{ hopitaux.length }})</h3>
+
+  <p *ngIf="hopitaux.length === 0" class="vide">Aucun hopital enregistre pour le moment.</p>
+
+  <div class="grille-cards">
+    <div class="card" *ngFor="let h of hopitaux">
+      <div class="card-titre">{{ h.nom }}</div>
+      <div class="card-ligne">📍 {{ h.localisation }}</div>
+      <div class="card-ligne">
+        🛏️ {{ h.placesRestantes }} / {{ h.capacite }} places disponibles
+      </div>
+      <div class="badge" [class.plein]="h.placesRestantes === 0">
+        {{ h.placesRestantes === 0 ? 'COMPLET' : 'DISPONIBLE' }}
+      </div>
+    </div>
+  </div>
+</div>

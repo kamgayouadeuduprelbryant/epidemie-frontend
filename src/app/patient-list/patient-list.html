@@ -1,0 +1,12 @@
+<div class="liste-cards">
+  <h3>Patients enregistres ({{ patients.length }})</h3>
+
+  <p *ngIf="patients.length === 0" class="vide">Aucun patient enregistre pour le moment.</p>
+
+  <div class="grille-cards">
+    <div class="card" *ngFor="let p of patients">
+      <div class="card-titre">{{ p.prenom }} {{ p.nom }}</div>
+      <div class="card-ligne">📍 {{ p.localisation }}</div>
+    </div>
+  </div>
+</div>

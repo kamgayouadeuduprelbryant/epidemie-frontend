@@ -1,0 +1,23 @@
+<div class="liste-cards">
+  <h3>Rendez-vous ({{ rendezVousListe.length }})</h3>
+
+  <div *ngIf="message" [class]="'alerte ' + message.type">
+    {{ message.texte }}
+  </div>
+
+  <p *ngIf="rendezVousListe.length === 0" class="vide">Aucun rendez-vous pour le moment.</p>
+
+  <div class="grille-cards">
+    <div class="card" *ngFor="let r of rendezVousListe">
+      <div class="card-titre">{{ r.patientNomComplet }}</div>
+      <div class="card-ligne">🏥 {{ r.hopitalNom }} — {{ r.hopitalLocalisation }}</div>
+      <div class="card-ligne">📅 {{ r.date }} à {{ r.heure }}</div>
+      <div class="badge" [class.plein]="r.statut === 'ANNULE'">{{ r.statut }}</div>
+
+      <div class="actions-card" *ngIf="r.statut === 'CONFIRME'">
+        <button (click)="modifier(r)">Modifier</button>
+        <button class="secondaire" (click)="annuler(r)">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>

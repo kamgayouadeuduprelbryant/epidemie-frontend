@@ -1,0 +1,39 @@
+<form [formGroup]="form" (ngSubmit)="envoyer()" class="carte-form">
+  <h3>Enregistrer un patient</h3>
+
+  <div *ngIf="message" [class]="'alerte ' + message.type">
+    {{ message.texte }}
+  </div>
+
+  <div class="champ">
+    <label for="p-nom">Nom</label>
+    <input id="p-nom" type="text" formControlName="nom" placeholder="Ex : Mballa" />
+    <small class="erreur" *ngIf="f.nom.invalid && f.nom.touched">
+      <span *ngIf="f.nom.errors?.['required']">Le nom est obligatoire.</span>
+      <span *ngIf="f.nom.errors?.['minlength']">2 caracteres minimum.</span>
+      <span *ngIf="f.nom.errors?.['maxlength']">100 caracteres maximum.</span>
+    </small>
+  </div>
+
+  <div class="champ">
+    <label for="p-prenom">Prenom</label>
+    <input id="p-prenom" type="text" formControlName="prenom" placeholder="Ex : Josephine" />
+    <small class="erreur" *ngIf="f.prenom.invalid && f.prenom.touched">
+      <span *ngIf="f.prenom.errors?.['required']">Le prenom est obligatoire.</span>
+      <span *ngIf="f.prenom.errors?.['minlength']">2 caracteres minimum.</span>
+      <span *ngIf="f.prenom.errors?.['maxlength']">100 caracteres maximum.</span>
+    </small>
+  </div>
+
+  <div class="champ">
+    <label for="p-localisation">Localisation</label>
+    <input id="p-localisation" type="text" formControlName="localisation" placeholder="Ex : Douala, Akwa" />
+    <small class="erreur" *ngIf="f.localisation.invalid && f.localisation.touched">
+      <span *ngIf="f.localisation.errors?.['required']">La localisation est obligatoire.</span>
+      <span *ngIf="f.localisation.errors?.['minlength']">2 caracteres minimum.</span>
+      <span *ngIf="f.localisation.errors?.['maxlength']">100 caracteres maximum.</span>
+    </small>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Enregistrer le patient</button>
+</form>

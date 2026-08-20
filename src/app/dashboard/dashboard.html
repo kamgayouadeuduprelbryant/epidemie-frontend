@@ -1,0 +1,17 @@
+<div class="tableau-bord" *ngIf="stats">
+  <h3>Tableau de bord — Riposte sanitaire</h3>
+  <div class="grille-stats">
+    <div class="stat-card">
+      <div class="stat-valeur">{{ stats.nombrePatients }}</div>
+      <div class="stat-label">Patients enregistres</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-valeur">{{ stats.nombreHopitaux }}</div>
+      <div class="stat-label">Hopitaux mobilises</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-valeur">{{ stats.nombreRendezVous }}</div>
+      <div class="stat-label">Rendez-vous (tous statuts)</div>
+    </div>
+  </div>
+</div>

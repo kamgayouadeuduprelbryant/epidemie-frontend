@@ -1,1 +1,212 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f7f9fb;
+  color: #1c2b36;
+}
+
+/* ---- Formulaires ---- */
+.carte-form {
+  background: #fff;
+  border: 1px solid #e3e8ec;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.carte-form h3 {
+  margin-top: 0;
+  color: #08456e;
+}
+
+.champ {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.champ label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3a4a55;
+}
+
+.champ input,
+.champ select {
+  padding: 10px 12px;
+  border: 1px solid #cfd8dd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.champ input:focus,
+.champ select:focus {
+  outline: none;
+  border-color: #0b6e4f;
+  box-shadow: 0 0 0 3px rgba(11, 110, 79, 0.15);
+}
+
+.erreur {
+  color: #c0392b;
+  font-size: 0.8rem;
+}
+
+.info {
+  color: #8a6d00;
+  font-size: 0.8rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+.carte-form > button[type='submit'],
+.actions-form button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #0b6e4f;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.carte-form > button[type='submit']:disabled {
+  background: #a9bdb6;
+  cursor: not-allowed;
+}
+
+.actions-form {
+  display: flex;
+  gap: 10px;
+}
+
+.actions-form .secondaire,
+.actions-card .secondaire {
+  background: #eef1f3;
+  color: #3a4a55;
+}
+
+.alerte {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+}
+
+.alerte.success {
+  background: #e5f6ec;
+  color: #0b6e4f;
+  border: 1px solid #b7e4c7;
+}
+
+.alerte.error {
+  background: #fdeceb;
+  color: #c0392b;
+  border: 1px solid #f3b9b3;
+}
+
+/* ---- Listes / cards ---- */
+.liste-cards h3 {
+  color: #08456e;
+}
+
+.vide {
+  color: #8090a0;
+  font-style: italic;
+}
+
+.grille-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e3e8ec;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-titre {
+  font-weight: 700;
+  color: #1c2b36;
+  margin-bottom: 6px;
+}
+
+.card-ligne {
+  font-size: 0.85rem;
+  color: #4a5a66;
+  margin-bottom: 4px;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #e5f6ec;
+  color: #0b6e4f;
+}
+
+.badge.plein {
+  background: #fdeceb;
+  color: #c0392b;
+}
+
+.actions-card {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.actions-card button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #08456e;
+  color: #fff;
+}
+
+/* ---- Dashboard ---- */
+.tableau-bord h3 {
+  color: #08456e;
+}
+
+.grille-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #e3e8ec;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.stat-valeur {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0b6e4f;
+}
+
+.stat-label {
+  margin-top: 6px;
+  color: #4a5a66;
+  font-size: 0.9rem;
+}

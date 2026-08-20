@@ -1,0 +1,39 @@
+<form [formGroup]="form" (ngSubmit)="envoyer()" class="carte-form">
+  <h3>Enregistrer un hopital</h3>
+
+  <div *ngIf="message" [class]="'alerte ' + message.type">
+    {{ message.texte }}
+  </div>
+
+  <div class="champ">
+    <label for="h-nom">Nom de l'hopital</label>
+    <input id="h-nom" type="text" formControlName="nom" placeholder="Ex : Hopital General de Douala" />
+    <small class="erreur" *ngIf="f.nom.invalid && f.nom.touched">
+      <span *ngIf="f.nom.errors?.['required']">Le nom est obligatoire.</span>
+      <span *ngIf="f.nom.errors?.['minlength']">2 caracteres minimum.</span>
+      <span *ngIf="f.nom.errors?.['maxlength']">100 caracteres maximum.</span>
+    </small>
+  </div>
+
+  <div class="champ">
+    <label for="h-localisation">Localisation</label>
+    <input id="h-localisation" type="text" formControlName="localisation" placeholder="Ex : Douala, Akwa" />
+    <small class="erreur" *ngIf="f.localisation.invalid && f.localisation.touched">
+      <span *ngIf="f.localisation.errors?.['required']">La localisation est obligatoire.</span>
+      <span *ngIf="f.localisation.errors?.['minlength']">2 caracteres minimum.</span>
+      <span *ngIf="f.localisation.errors?.['maxlength']">100 caracteres maximum.</span>
+    </small>
+  </div>
+
+  <div class="champ">
+    <label for="h-capacite">Capacite (nombre de rendez-vous max)</label>
+    <input id="h-capacite" type="number" formControlName="capacite" placeholder="Ex : 50" />
+    <small class="erreur" *ngIf="f.capacite.invalid && f.capacite.touched">
+      <span *ngIf="f.capacite.errors?.['required']">La capacite est obligatoire.</span>
+      <span *ngIf="f.capacite.errors?.['min']">La capacite doit etre au moins 1.</span>
+      <span *ngIf="f.capacite.errors?.['max']">La capacite ne peut pas depasser 500.</span>
+    </small>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Enregistrer l'hopital</button>
+</form>
